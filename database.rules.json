@@ -1,0 +1,90 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "feeder": {
+      ".read": "auth != null && (auth.uid === 'X2x1whUuwHPMKfFFBhHdrCsqKgI2' || auth.uid === 'FOKD4b1FhcOrwydGxY3flqdjL603')",
+      ".write": "auth != null && (auth.uid === 'X2x1whUuwHPMKfFFBhHdrCsqKgI2' || auth.uid === 'FOKD4b1FhcOrwydGxY3flqdjL603')",
+      "fase_aktif": {
+        ".validate": "newData.isString() && newData.val().length <= 50"
+      },
+      "perintah_manual": {
+        ".validate": "newData.isBoolean()"
+      },
+      "jadwal": {
+        "$fase": {
+          ".validate": "$fase.length <= 50",
+          "$idx": {
+            ".validate": "newData.hasChildren(['jam', 'durasi'])",
+            "jam": {
+              ".validate": "newData.isString() && newData.val().matches(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)"
+            },
+            "durasi": {
+              ".validate": "newData.isString() && newData.val().matches(/^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$/)"
+            }
+          }
+        }
+      },
+      "jadwal_sensor": {
+        "$idx": {
+          ".validate": "$idx.matches(/^[0-4]$/) && newData.hasChildren(['jam'])",
+          "jam": {
+            ".validate": "newData.isString() && newData.val().matches(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "wifi": {
+        "cadangan": {
+          "$idx": {
+            ".validate": "$idx.matches(/^[0-8]$/) && newData.hasChildren(['ssid', 'password'])",
+            "ssid": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 32"
+            },
+            "password": {
+              ".validate": "newData.isString() && newData.val().length <= 63"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "status": {
+        "last_online": {
+          ".validate": "newData.isNumber()"
+        }
+      },
+      "sensor_sekarang": {
+        ".validate": "newData.hasChildren(['suhu_udara', 'suhu_air', 'kelembapan_box', 'voltase'])",
+        "suhu_udara": { ".validate": "newData.isNumber()" },
+        "suhu_air": { ".validate": "newData.isNumber()" },
+        "kelembapan_box": { ".validate": "newData.isNumber()" },
+        "voltase": { ".validate": "newData.isNumber()" }
+      },
+      "riwayat_sensor": {
+        "$id": {
+          ".validate": "newData.hasChildren(['waktu_unix', 'suhu_udara', 'suhu_air', 'kelembapan_box', 'voltase'])",
+          "waktu_unix": { ".validate": "newData.isNumber()" },
+          "suhu_udara": { ".validate": "newData.isNumber()" },
+          "suhu_air": { ".validate": "newData.isNumber()" },
+          "kelembapan_box": { ".validate": "newData.isNumber()" },
+          "voltase": { ".validate": "newData.isNumber()" }
+        }
+      },
+      "log_sistem": {
+        "$id": {
+          ".validate": "newData.hasChildren(['aksi', 'timestamp'])",
+          "aksi": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "timestamp": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      }
+    }
+  }
+}

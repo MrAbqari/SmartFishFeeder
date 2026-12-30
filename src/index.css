@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #f4f1ea;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --text-main: #4a4238;
+  --text-muted: #80776c;
+  --border-color: #d6d0c4;
+  --primary: #8b7355;       
+  --primary-hover: #755f44;
+  --accent-temp: #c27a65;   
+  --accent-batt: #7a8b6c;   
+  --accent-humid: #5c848e;
+  --danger: #b35959;
+  --input-bg: #ffffff;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] {
+  --bg-color: #1f1d1a;
+  --card-bg: rgba(40, 37, 34, 0.85);
+  --text-main: #e8e4d9;
+  --text-muted: #9e978e;
+  --border-color: #4a453f;
+  --primary: #a38b72;
+  --primary-hover: #bda68f;
+  --accent-temp: #d68974;
+  --accent-batt: #8fa37e;
+  --accent-humid: #7a9ea6;
+  --danger: #d16969;
+  --input-bg: #2b2824;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+body { background-color: var(--bg-color); min-height: 100vh; color: var(--text-main); display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; transition: 0.4s ease; }
+#root { width: 100%; max-width: 900px; }
+
+.card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--border-color); border-radius: 24px; padding: 35px; box-shadow: var(--shadow); transition: 0.4s ease; }
+.header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.title { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: var(--text-main); }
+.header-actions { display: flex; gap: 10px; }
+
+.icon-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.3s; }
+.icon-btn:hover { background: var(--input-bg); border-color: var(--primary); color: var(--primary); }
+
+.sensor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 35px; }
+.sensor-card { background: transparent; border: 1px solid var(--border-color); padding: 20px; border-radius: 16px; display: flex; align-items: center; gap: 15px; }
+.sensor-icon-wrapper { display: flex; justify-content: center; align-items: center; min-width: 45px; height: 45px; border-radius: 12px; background: var(--input-bg); border: 1px solid var(--border-color); }
+.sensor-info { display: flex; flex-direction: column; }
+.sensor-value { font-size: 22px; font-weight: 700; color: var(--text-main); line-height: 1.2; }
+.sensor-label { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+.input-group { position: relative; margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.input-field { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main); font-size: 15px; outline: none; transition: 0.3s ease; }
+.input-field:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.15); }
+.toggle-btn { position: absolute; right: 14px; top: 36px; background: none; border: none; cursor: pointer; color: var(--text-muted); transition: 0.3s; }
+.toggle-btn:hover { color: var(--primary); }
+
+.btn-primary { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.3s ease; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-logout { background: transparent; color: var(--danger); border: 1px solid var(--danger); padding: 8px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.3s; }
+.btn-logout:hover { background: var(--danger); color: #fff; }
+
+.log-list::-webkit-scrollbar { width: 6px; }
+.log-list::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+
+/* ================= MOBILE RESPONSIVE (HP) ================= */
+@media (max-width: 600px) {
+  body { padding: 15px 10px; }
+  .card { padding: 20px 15px; border-radius: 16px; }
+  
+  /* Susun Header & Grid ke Bawah */
+  .header-bar { flex-direction: column; align-items: flex-start; gap: 15px; }
+  .header-actions { align-self: flex-end; width: 100%; justify-content: flex-end; }
+  .sensor-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 25px; }
+  
+  /* Form Fase dan Jadwal di HP */
+  .fase-header { flex-direction: column; align-items: flex-start !important; gap: 15px; }
+  .fase-actions { flex-direction: column; width: 100%; gap: 10px; align-items: stretch !important; margin-top: 10px; }
+  .fase-actions button { width: 100%; padding: 10px !important; }
+  
+  .sesi-row { flex-direction: column; align-items: stretch !important; gap: 15px !important; }
+  .sesi-row > div { width: 100%; }
+  .sesi-row > button { align-self: stretch !important; height: auto !important; padding: 12px !important; }
+  
+  /* Panel Bawah (Grafik, Log, dll) */
+  .bottom-panels { grid-template-columns: 1fr !important; gap: 20px !important; }
+}
+
+/* ================= CUSTOM MODAL STYLES ================= */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; animation: fadeIn 0.2s forwards; padding: 20px; }
+.modal-content { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 25px; width: 100%; max-width: 400px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); transform: translateY(20px); animation: slideUp 0.3s forwards; }
+.modal-title { font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+.modal-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px; }
+.btn-cancel { background: transparent; color: var(--text-main); border: 1px solid var(--border-color); padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.3s; }
+.btn-cancel:hover { background: var(--input-bg); }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes slideUp { to { transform: translateY(0); } }
+
+.recharts-wrapper, 
+.recharts-surface, 
+.recharts-responsive-container {
+  outline: none !important;
+}
+
+.recharts-cartesian-grid:focus,
+.recharts-layer:focus {
+  outline: none !important;
+}
+
+/* MENGHILANGKAN SELURUH GARIS HITAM (OUTLINE) DARI RECHARTS */
+
+/* 1. Menghilangkan bingkai hitam saat grafik ditekan/difokus */
+.recharts-wrapper *:focus {
+  outline: none !important;
+}
+
+/* 2. Menghilangkan garis sumbu X/Y yang mendadak hitam saat disentuh */
+.recharts-cartesian-axis-line {
+  stroke: var(--border-color) !important;
+}
+
+/* 3. Menghilangkan latar belakang abu/hitam pada area Tooltip aktif */
+.recharts-tooltip-cursor {
+  display: none !important;
+}
+
+/* 4. Mencegah garis grafik berubah menjadi tebal/hitam saat ditekan */
+.recharts-line-curve {
+  outline: none !important;
+}
